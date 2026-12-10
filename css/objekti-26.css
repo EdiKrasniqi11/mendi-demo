@@ -1,0 +1,124 @@
+/* Objekti 26 (objekti-26.html). Tokens and the shared parts (.floors, .type-card, .facts, .tag) come from site.css. */
+
+/* map status colours, shared by the plan and its legend */
+:root {
+  --st-available: #cfe6d6;
+  --st-available-ink: var(--green-dark);
+  --st-reserved: #f5d9be;
+  --st-reserved-ink: #84461a;
+  --st-sold: #67737a;
+  --st-sold-ink: var(--paper);
+  --st-unknown: #e5e8e6;
+  --st-core: #d3d9d6;
+}
+
+.o26-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+/* one clear step above the h2: the hero's scale, a notch down */
+.o26-title .page-title { font-size: 64px; }
+.o26-lede { max-width: 40em; margin-top: 16px; color: var(--ink-2); font-size: var(--text-lede); font-weight: 500; }
+
+/* ---------- explorer: facade left, floors, plan and apartment right ---------- */
+.explorer { padding-top: clamp(28px, 4vw, 48px); }
+.explorer-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+
+.facade { position: sticky; top: calc(var(--header) + 24px); overflow: hidden; border-radius: var(--r-l); background: var(--mist); }
+.facade svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.facade .band { fill: transparent; stroke: transparent; cursor: pointer; transition: fill 0.15s; }
+.facade .band.is-hover { fill: color-mix(in srgb, var(--green) 30%, transparent); }
+.facade .band.is-on { fill: color-mix(in srgb, var(--green) 50%, transparent); stroke: var(--paper); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.facade .ground { fill: rgb(var(--scrim) / 0.18); }
+.facade-ground, .facade-tip {
+  position: absolute; translate: 8px -50%; pointer-events: none;
+  padding: 5px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.facade-ground { background: rgb(var(--scrim) / 0.72); color: var(--paper); }
+.facade-tip { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+
+.pick-intro { margin-top: 6px; color: var(--ink-2); font-size: var(--text-small); }
+.pick .h3 { font-size: var(--text-h3); font-weight: 800; letter-spacing: -0.01em; }
+.pick .floors { margin-top: 16px; }
+
+.map-title { margin-top: 32px; font-size: var(--text-h3); font-weight: 800; letter-spacing: -0.01em; }
+.map { margin-top: 12px; padding: clamp(12px, 1.6vw, 20px); border-radius: var(--r-l); background: var(--mist); }
+.map svg { display: block; width: 100%; height: auto; }
+.map-empty { display: grid; place-items: center; aspect-ratio: 636 / 240; color: var(--ink-2); font-weight: 600; text-align: center; }
+
+.map polygon { stroke: var(--mist); stroke-width: 3; stroke-linejoin: round; }
+.map text { text-anchor: middle; pointer-events: none; }
+.m-corridor { fill: var(--paper); }
+.m-core { fill: var(--st-core); }
+.m-unknown polygon { fill: var(--st-unknown); }
+.m-note { fill: var(--ink-2); font-size: 11px; font-weight: 600; }
+.u { cursor: pointer; outline: none; }
+.u polygon { transition: stroke 0.15s; }
+.u.is-available polygon { fill: var(--st-available); }
+.u.is-reserved polygon { fill: var(--st-reserved); }
+.u.is-sold polygon { fill: var(--st-sold); }
+.u.is-available text { fill: var(--st-available-ink); }
+.u.is-reserved text { fill: var(--st-reserved-ink); }
+.u.is-sold text { fill: var(--st-sold-ink); }
+.m-nr { font-size: 22px; font-weight: 800; }
+.m-st { font-size: 12px; font-weight: 700; }
+.u.is-hover polygon, .u:focus-visible polygon { stroke: var(--ink); stroke-width: 4; }
+.u:focus-visible polygon { stroke-dasharray: 8 5; }
+.u.is-on polygon { stroke: var(--green); stroke-width: 6; }
+
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; color: var(--ink-2); font-size: var(--text-small); font-weight: 600; }
+.legend li { display: flex; align-items: center; gap: 8px; line-height: normal; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; }
+.sw-available { background: var(--st-available); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 35%, transparent); }
+.sw-reserved { background: var(--st-reserved); }
+.sw-sold { background: var(--st-sold); }
+.sw-unknown { background: var(--st-unknown); }
+
+/* the chosen apartment */
+.unit-card {
+  display: flex; gap: 20px; align-items: center; margin-top: 20px; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-l); background: var(--paper);
+}
+.unit-card[hidden] { display: none; }
+.uc-plan { flex: none; width: 132px; aspect-ratio: 206 / 190; padding: 8px; border-radius: var(--r-s); background: var(--mist); object-fit: contain; }
+.uc-title { color: var(--ink-2); font-size: 14px; font-weight: 700; line-height: normal; }
+.uc-area { margin-top: 2px; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.uc-area sup { margin-left: 2px; font-size: 16px; font-weight: 700; }
+.uc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 14px; font-weight: 600; }
+.uc-status { padding: 3px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700; line-height: normal; }
+.uc-status.is-available { background: var(--st-available); color: var(--st-available-ink); }
+.uc-status.is-reserved { background: var(--st-reserved); color: var(--st-reserved-ink); }
+.uc-status.is-sold { background: var(--st-sold); color: var(--st-sold-ink); }
+.unit-card .btn { height: 48px; margin-top: 14px; padding: 0 22px; font-size: 15px; }
+.uc-empty { padding: 14px 4px; color: var(--ink-2); font-weight: 600; }
+
+/* ---------- the building ---------- */
+.o26-features { padding-top: var(--section); }
+.features-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+.features-grid .facts { margin-top: 0; }
+.features-note { max-width: 30em; margin-top: 14px; color: var(--ink-2); font-size: 17px; }
+
+/* ---------- renders: a strip into the lightbox ---------- */
+.o26-renders { padding-top: var(--section); }
+.strip {
+  display: flex; gap: 12px; margin-top: 22px; padding-bottom: 8px;
+  overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin;
+}
+.strip li { flex: 0 0 clamp(200px, 19vw, 248px); scroll-snap-align: start; }
+.strip a { display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--r-m); background: var(--mist); }
+.strip img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.strip a:hover img { scale: 1.03; }
+
+@media (max-width: 980px) {
+  .explorer-grid, .features-grid { grid-template-columns: minmax(0, 1fr); }
+  .facade { position: relative; top: auto; }
+}
+
+@media (max-width: 640px) {
+  .o26-title .page-title { font-size: 44px; }
+  /* the plan stands upright (js/explorer.js); keep it to a screen's height */
+  .map svg.is-upright { width: auto; height: min(600px, 72svh); margin-inline: auto; }
+  .map-empty { aspect-ratio: auto; padding: 48px 12px; }
+  .unit-card { align-items: flex-start; gap: 14px; padding: 12px; }
+  .uc-plan { width: 104px; }
+  .uc-area { font-size: 26px; }
+  .unit-card .btn { width: 100%; justify-content: center; }
+  .strip li { flex-basis: 64vw; }
+}

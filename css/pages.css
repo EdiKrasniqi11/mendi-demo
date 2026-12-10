@@ -1,0 +1,93 @@
+/* Objektet, Galeria, Rreth nesh and Kontakt. Tokens, .crumbs, .chip, .btn, .facts and the contact panel come from
+   site.css; the header matches Objekti 26's: breadcrumb, a 64px h1, a lede. */
+
+.page-head .page-title { margin-top: 14px; font-size: 64px; }
+.page-lede { max-width: 40em; margin-top: 16px; color: var(--ink-2); font-size: var(--text-lede); font-weight: 500; }
+.block { padding-top: clamp(40px, 5vw, 64px); }
+.block .h2 { margin-bottom: 22px; }
+.block-joined { padding-top: 8px; } /* Galeria: no headings, so renders and site photos read as one grid */
+
+/* one picture tile: rounded, mist while loading, a slow zoom on hover */
+:is(.proj-lead, .proj-strip a, .proj-plans a, .tiles a, .selia a) { display: block; overflow: hidden; border-radius: var(--r-m); background: var(--mist); }
+:is(.proj-lead, .proj-strip, .proj-plans, .tiles, .selia) img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+:is(.proj-lead, .proj-strip a, .proj-plans a, .tiles a, .selia a):hover img { scale: 1.03; }
+
+/* ---------- Objektet: one section per project (js/site.js) ---------- */
+.proj-list { margin-top: clamp(28px, 4vw, 48px); }
+.proj {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: start;
+  padding: clamp(32px, 4vw, 48px) 0; border-top: 1px solid var(--line);
+}
+.proj-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.proj-text p { max-width: 30em; margin-top: 14px; color: var(--ink-2); font-size: 17px; }
+.proj-text .btn { margin-top: 26px; }
+.proj-lead { border-radius: var(--r-l); aspect-ratio: 3 / 2; }
+.proj-strip { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 12px) / 5); gap: 12px; margin-top: 12px; padding-bottom: 6px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.proj-strip li { scroll-snap-align: start; }
+.proj-strip a { aspect-ratio: 3 / 2; }
+/* MENDI's plan sheets keep their 800×565 shape, uncropped */
+.proj-plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.proj-plans a { aspect-ratio: 800 / 565; }
+
+/* ---------- Galeria: renders, then the building site, one lightbox ---------- */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tiles a { aspect-ratio: 4 / 5; }
+.tiles .wide { position: relative; grid-column: span 2; aspect-ratio: auto; } /* as tall as its row's 4:5 tiles */
+.tiles .wide img { position: absolute; inset: 0; }
+.tiles-site { grid-template-columns: repeat(5, 1fr); }
+.tiles-site a { aspect-ratio: 1; } /* the site photos are square; the one 4:5 post keeps its headline */
+
+/* ---------- Rreth nesh ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.about-story p { max-width: 36em; color: var(--ink-2); font-size: 17px; }
+.about-story p + p { margin-top: 14px; }
+.card { padding: clamp(22px, 2.6vw, 32px); border-radius: var(--r-l); background: var(--mist); }
+.card h2 { font-size: var(--text-h3); font-weight: 800; }
+.card dl { margin: 10px 0 0; }
+.card dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.card dl div:last-child { border-bottom: 0; }
+.card dt { color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.card dd { margin: 0; font-weight: 700; }
+.card a:hover { color: var(--green); }
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.values li { padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r-l); }
+.values h3 { font-size: var(--text-h3); font-weight: 800; }
+.values p { margin-top: 8px; color: var(--ink-2); }
+.numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.numbers li { padding-top: 16px; border-top: 2px solid var(--green); }
+.numbers strong { display: block; font-size: clamp(36px, 1.6rem + 2vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+.numbers span { display: block; margin-top: 6px; color: var(--ink-2); font-weight: 600; }
+/* the headquarters: three upright photos over three wide ones, each at its own shape */
+.selia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.selia .up { aspect-ratio: 3 / 4; }
+.selia .wide { aspect-ratio: 20 / 9; }
+
+/* ---------- Kontakt: the contact panel with the map in the picture's place ---------- */
+.contact-panel.page-panel { margin-top: clamp(28px, 4vw, 48px); }
+.ways { margin-top: 4px; }
+.ways div { display: grid; grid-template-columns: 6.5em 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ways dt { color: var(--ink-2); font-size: 14px; font-weight: 600; line-height: 1.55; }
+.ways dd { margin: 0; font-weight: 700; line-height: 1.55; }
+.ways a:hover { color: var(--green); }
+.contact-map { position: relative; min-height: 460px; background: #e8ebe9; }
+.contact-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-open { margin-top: 14px; }
+
+@media (max-width: 980px) {
+  .proj, .about { grid-template-columns: minmax(0, 1fr); }
+  .proj-strip { grid-auto-columns: calc((100% - 3 * 12px) / 3.4); }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tiles-site { grid-template-columns: repeat(3, 1fr); }
+  .values { grid-template-columns: minmax(0, 1fr); }
+  .contact-map { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .page-head .page-title { font-size: 44px; }
+  .proj-strip { grid-auto-columns: 40vw; }
+  .proj-plans { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tiles, .selia { gap: 8px; }
+  .tiles .wide { aspect-ratio: 16 / 10; }
+  .tiles-site { grid-template-columns: repeat(2, 1fr); }
+  .selia .wide { grid-column: span 3; }
+  .numbers { grid-template-columns: minmax(0, 1fr); }
+}

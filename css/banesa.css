@@ -1,0 +1,123 @@
+/* Banesa (banesa.html), built by js/apartment.js. Tokens and .crumbs come from site.css; .uc-plan, .uc-area and
+   .uc-status come from objekti-26.css, so this page's header, card and chips match Objekti 26's. */
+
+.apt-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.apt-title .sample { display: inline-flex; align-items: center; }
+.apt-title .uc-status { padding: 5px 12px; font-size: 13px; }
+
+.apt-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 380px);
+  gap: clamp(24px, 3vw, 48px); align-items: start; margin-top: clamp(20px, 2.6vw, 32px);
+}
+
+/* ---------- the 3D area: MENDI's plan with a loading line until the model is up (R9) ---------- */
+.stage {
+  position: sticky; top: calc(var(--header) + 20px);
+  /* the whole model in the first view under the title; sticky once the panel scrolls */
+  height: clamp(440px, 100svh - 300px, 860px);
+  overflow: hidden; border-radius: var(--r-l); background: var(--mist);
+}
+.stage-wait { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; padding: clamp(20px, 3vw, 40px); }
+.stage-wait img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.stage-note {
+  display: flex; align-items: center; gap: 10px; justify-self: center; max-width: 36em;
+  padding: 10px 16px; border-radius: var(--r-pill); background: var(--paper); box-shadow: 0 1px 4px rgb(16 30 28 / 0.08);
+  color: var(--ink-2); font-size: 14px; font-weight: 600; line-height: 1.4; text-align: center;
+}
+.spin { flex: none; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+.is-failed .stage-note { border-radius: var(--r-m); color: var(--ink); }
+
+/* room labels in the 3D (CSS2D buttons from js/scene.js; the renderer owns their transform and display).
+   R51: quiet names over the model; the focused room's label goes full ink with its m². */
+.room-label {
+  display: grid; justify-items: center; padding: 2px 4px; border: 0; border-radius: 4px; background: none; cursor: pointer;
+  color: rgb(31 42 46 / 0.75); font: 600 12px/1.2 var(--font); white-space: nowrap;
+  /* a white halo, doubled at its core, so the names read over wood and across the ink wall tops */
+  text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 8px rgb(255 255 255 / 0.9);
+  transition: color 0.15s;
+}
+.room-label span + span { display: none; }
+.room-label:hover, .room-label.is-on { color: var(--ink); }
+.room-label.is-on { font-weight: 800; }
+.room-label.is-on span + span { display: block; font-size: 11.5px; font-weight: 600; }
+.room-label.is-crowded { visibility: hidden; }
+.room-label:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* ---------- the panel ---------- */
+.apt-panel { display: grid; gap: 28px; }
+.apt-sum { display: flex; gap: 18px; align-items: center; }
+.apt-plan { display: grid; gap: 8px; justify-items: center; flex: none; color: var(--green); font-size: 13px; font-weight: 700; }
+.apt-plan:hover { color: var(--green-dark); }
+.apt-plan:hover .uc-plan { box-shadow: inset 0 0 0 1.5px var(--green); }
+.apt-beds { margin-top: 4px; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.apt-sum .more { margin-top: 12px; font-size: 14px; }
+.apt-sum .more svg { width: 16px; height: 16px; }
+.apt-sum .more:hover svg { translate: -3px 0; }
+
+.apt-h { display: flex; align-items: center; gap: 10px; font-size: var(--text-h3); font-weight: 800; letter-spacing: -0.01em; }
+
+/* no floor in the link: every floor with its sample status */
+.apt-floors ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.apt-floors a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px 9px 12px; border: 1px solid var(--line); border-radius: var(--r-m);
+  font-size: 14px; font-weight: 700; transition: border-color 0.15s;
+}
+.apt-floors a:hover { border-color: var(--green); }
+.apt-floors .uc-status { padding: 2px 8px; font-size: 11.5px; }
+
+.apt-rooms-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.apt-toggle {
+  height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--paper);
+  color: var(--ink-2); font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color 0.15s;
+}
+.apt-toggle::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #b9c1bd; vertical-align: 1px; }
+.apt-toggle:hover:enabled { border-color: var(--ink-2); }
+.apt-toggle[aria-pressed="true"] { border-color: color-mix(in srgb, var(--green) 40%, transparent); background: var(--green-tint); color: var(--green-dark); }
+.apt-toggle[aria-pressed="true"]::before { background: var(--green); }
+.apt-toggle:disabled { visibility: hidden; }
+
+.apt-rooms ul { margin-top: 10px; border-top: 1px solid var(--line); }
+.apt-rooms li { border-bottom: 1px solid var(--line); }
+.room-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  padding: 12px 10px; border: 0; border-radius: var(--r-s); background: none; text-align: left;
+  font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.15s, color 0.15s;
+}
+.room-btn span + span { color: var(--ink-2); font-size: 14px; }
+.room-btn:hover:enabled { background: var(--mist); }
+.room-btn[aria-pressed="true"] { background: var(--green-tint); color: var(--green-dark); }
+.room-btn[aria-pressed="true"] span + span { color: var(--green-dark); }
+.room-btn:disabled { cursor: default; }
+.room-all { justify-content: flex-start; width: auto; margin-top: 10px; color: var(--ink); font-weight: 700; }
+.room-all svg { width: 18px; height: 18px; }
+
+.apt-ask { display: grid; gap: 10px; }
+.apt-ask .btn { justify-content: center; }
+.ask-num { padding-left: 10px; border-left: 1px solid rgb(255 255 255 / 0.4); font-weight: 600; opacity: 0.92; }
+.apt-ask .btn-line:hover { border-color: var(--ink); }
+
+.apt-cycle { display: flex; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.apt-cycle a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; font-size: 15px; font-weight: 700; }
+.apt-cycle a:hover { color: var(--green); }
+.apt-cycle svg { width: 18px; height: 18px; }
+
+/* ---------- an unknown apartment ---------- */
+.apt-missing .page-title { margin-top: 14px; }
+.apt-missing p { margin-top: 14px; color: var(--ink-2); font-size: var(--text-lede); font-weight: 500; }
+.apt-missing .btn { margin-top: 28px; }
+
+/* ---------- tablets and phones: the 3D on top, the panel follows and scrolls with the page ---------- */
+@media (max-width: 980px) {
+  .apt-grid { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: relative; top: auto; height: 64svh; }
+}
+@media (max-width: 640px) {
+  .apt-grid { gap: 24px; margin-top: 18px; }
+  /* full width, so a drag has the whole screen */
+  .stage { height: 60svh; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+  .ask-num { display: none; }
+  .uc-plan { width: 112px; }
+}
+.st-wait [data-st] { visibility: hidden; }
